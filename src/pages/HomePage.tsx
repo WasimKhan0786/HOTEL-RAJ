@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
+import { DEFAULT_HOTEL_DATA } from '@/lib/defaultData';
 import type { BookingDraft, HotelPayload, RoomType } from '@/types/hotel';
-import { LoadingScreen } from '@/components/LoadingScreen';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
 import { RoomsSection } from '@/components/RoomsSection';
@@ -61,8 +61,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
 };
 
 export const HomePage: React.FC<HomePageProps> = ({ initialSection }) => {
-  const [data, setData] = useState<HotelPayload | null>(null);
-  const [error, setError] = useState('');
+  const [data, setData] = useState<HotelPayload>(DEFAULT_HOTEL_DATA);
   const [activeSection, setActiveSection] = useState(initialSection || 'home');
   const [bookingOpen, setBookingOpen] = useState(false);
 
@@ -81,10 +80,12 @@ export const HomePage: React.FC<HomePageProps> = ({ initialSection }) => {
     api
       .fetchHotel()
       .then((res) => {
-        if (active) setData(res);
+        if (active && res?.settings?.hotelName) {
+          setData(res);
+        }
       })
-      .catch((err) => {
-        if (active) setError(err instanceof Error ? err.message : 'Unable to load hotel website.');
+      .catch(() => {
+        // Fallback data already active
       });
     return () => {
       active = false;
@@ -128,28 +129,6 @@ export const HomePage: React.FC<HomePageProps> = ({ initialSection }) => {
     setBookingDraft((prev) => ({ ...prev, roomTypeId: room.id }));
     setBookingOpen(true);
   };
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-stone-50 flex items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl bg-white border border-navy-100 p-8 text-center shadow-soft">
-          <h1 className="font-editorial text-2xl font-semibold text-navy-900">
-            Unable to Load Website
-          </h1>
-          <p className="mt-2 text-sm text-navy-600">{error}</p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="mt-5 px-6 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-medium"
-          >
-            Reload Page
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (!data) return <LoadingScreen />;
 
   return (
     <div className="min-h-screen bg-stone-50 text-navy-900">

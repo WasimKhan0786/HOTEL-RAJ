@@ -23,7 +23,12 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
     },
   });
 
-  const data = await res.json().catch(() => ({}));
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Expected JSON response, got ${contentType || 'non-json'}`);
+  }
+
+  const data = await res.json();
   if (!res.ok) {
     throw new Error((data as { error?: string }).error || `Request failed (${res.status})`);
   }
@@ -34,6 +39,9 @@ export const api = {
   fetchHotel: async (): Promise<HotelPayload> => {
     try {
       const live = await request<HotelPayload>('/api/hotel');
+      if (!live || !live.settings || !live.settings.hotelName || !Array.isArray(live.carousel)) {
+        throw new Error('Invalid hotel payload received');
+      }
       return live;
     } catch {
       // Fallback for static hosts (Vercel, GitHub Pages, Netlify) where Express API is unavailable
