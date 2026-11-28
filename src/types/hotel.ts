@@ -28,7 +28,7 @@ export interface HotelSettings {
 
 export interface CarouselSlide {
   id: number;
-  category: 'Rooms' | 'Lobby' | 'Amenities';
+  category: 'Property' | 'Rooms' | 'Lobby' | 'Amenities';
   title: string;
   subtitle: string;
   imageUrl: string;
