@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#F5F2EA"/>
+  <rect y="595" width="1200" height="205" fill="#BEA789"/>
+  <!-- Walnut Accent Headboard Wall -->
+  <rect x="110" y="210" width="980" height="385" rx="8" fill="#4E3322"/>
+  <!-- Bed 1 (Left) -->
+  <rect x="165" y="370" width="330" height="135" rx="10" fill="#1B2F4D"/>
+  <rect x="188" y="410" width="132" height="58" rx="12" fill="#FFFFFF"/>
+  <rect x="340" y="410" width="132" height="58" rx="12" fill="#FFFFFF"/>
+  <rect x="155" y="460" width="350" height="145" rx="12" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="2"/>
+  <rect x="155" y="530" width="350" height="45" fill="#243B59"/>
+  <!-- Center Nightstand & Lamp -->
+  <rect x="545" y="495" width="110" height="100" rx="6" fill="#362417"/>
+  <rect x="596" y="425" width="8" height="70" fill="#C09547"/>
+  <path d="M570 425 H630 L618 375 H582 Z" fill="#FFF3D1"/>
+  <!-- Bed 2 (Right) -->
+  <rect x="705" y="370" width="330" height="135" rx="10" fill="#1B2F4D"/>
+  <rect x="728" y="410" width="132" height="58" rx="12" fill="#FFFFFF"/>
+  <rect x="880" y="410" width="132" height="58" rx="12" fill="#FFFFFF"/>
+  <rect x="695" y="460" width="350" height="145" rx="12" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="2"/>
+  <rect x="695" y="530" width="350" height="45" fill="#243B59"/>
+</svg>

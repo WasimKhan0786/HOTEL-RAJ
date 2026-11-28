@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="lobbyWall" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F3EC"/>
+      <stop offset="100%" stop-color="#E3DDD0"/>
+    </linearGradient>
+    <linearGradient id="marbleFloor" x1="800" y1="640" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFECE6"/>
+      <stop offset="100%" stop-color="#D7D0C3"/>
+    </linearGradient>
+    <radialGradient id="ceilingGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 175) rotate(90) scale(230 560)">
+      <stop offset="0%" stop-color="#FFE6B3" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFE6B3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Lobby ceiling & wall -->
+  <rect width="1600" height="900" fill="url(#lobbyWall)"/>
+  <rect width="1600" height="125" fill="#132238"/>
+  <rect y="125" width="1600" height="6" fill="#C09547"/>
+  <ellipse cx="800" cy="175" rx="560" ry="230" fill="url(#ceilingGlow)"/>
+
+  <!-- Marble floor -->
+  <rect y="645" width="1600" height="255" fill="url(#marbleFloor)"/>
+  <g stroke="#C6BFAE" stroke-width="1.5" opacity="0.55">
+    <line x1="0" y1="710" x2="1600" y2="710"/>
+    <line x1="0" y1="795" x2="1600" y2="795"/>
+    <line x1="400" y1="645" x2="260" y2="900"/>
+    <line x1="800" y1="645" x2="800" y2="900"/>
+    <line x1="1200" y1="645" x2="1340" y2="900"/>
+  </g>
+
+  <!-- Arched brass-trimmed backdrop behind reception -->
+  <path d="M510 560 V310 C510 220 590 170 670 170 H930 C1010 170 1090 220 1090 310 V560 Z" fill="#1B2F4D"/>
+  <path d="M530 560 V318 C530 240 600 192 675 192 H925 C1000 192 1070 240 1070 318 V560 Z" stroke="#C09547" stroke-width="3" fill="none"/>
+
+  <!-- Subtle architectural crest on backdrop wall -->
+  <circle cx="800" cy="310" r="46" stroke="#D4B06A" stroke-width="2.5" fill="#132238"/>
+  <path d="M778 302 L789 286 L800 298 L811 286 L822 302 Z" fill="#D4B06A"/>
+  <text x="800" y="328" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#FAF8F2" letter-spacing="2">HR</text>
+
+  <!-- Fluted marble & brass Reception Desk -->
+  <rect x="440" y="480" width="720" height="175" rx="8" fill="#FAF8F4" stroke="#CFC7B8" stroke-width="2"/>
+  <rect x="428" y="466" width="744" height="22" rx="4" fill="#132238"/>
+  <rect x="428" y="484" width="744" height="5" fill="#C09547"/>
+  <!-- Desk vertical flutes -->
+  <g stroke="#DFD8CA" stroke-width="3">
+    <line x1="470" y1="495" x2="470" y2="650"/>
+    <line x1="505" y1="495" x2="505" y2="650"/>
+    <line x1="540" y1="495" x2="540" y2="650"/>
+    <line x1="575" y1="495" x2="575" y2="650"/>
+    <line x1="1025" y1="495" x2="1025" y2="650"/>
+    <line x1="1060" y1="495" x2="1060" y2="650"/>
+    <line x1="1095" y1="495" x2="1095" y2="650"/>
+    <line x1="1130" y1="495" x2="1130" y2="650"/>
+  </g>
+  <rect x="640" y="518" width="320" height="105" rx="4" fill="#1B2F4D"/>
+  <rect x="652" y="530" width="296" height="81" stroke="#C09547" stroke-width="1.5" fill="none"/>
+
+  <!-- Pendant brass lights -->
+  <g>
+    <line x1="600" y1="125" x2="600" y2="255" stroke="#C09547" stroke-width="3"/>
+    <circle cx="600" cy="268" r="24" fill="#FFF3D1" stroke="#C09547" stroke-width="3"/>
+    <line x1="800" y1="125" x2="800" y2="225" stroke="#C09547" stroke-width="3"/>
+    <circle cx="800" cy="238" r="24" fill="#FFF3D1" stroke="#C09547" stroke-width="3"/>
+    <line x1="1000" y1="125" x2="1000" y2="255" stroke="#C09547" stroke-width="3"/>
+    <circle cx="1000" cy="268" r="24" fill="#FFF3D1" stroke="#C09547" stroke-width="3"/>
+  </g>
+
+  <!-- Left Lounge Sofa & Indoor Plant -->
+  <rect x="95" y="565" width="250" height="90" rx="16" fill="#243B59"/>
+  <rect x="105" y="520" width="230" height="58" rx="12" fill="#1B2F4D"/>
+  <rect x="135" y="685" width="165" height="30" rx="6" fill="#3D2719"/>
+  <!-- Plant left -->
+  <rect x="365" y="585" width="52" height="65" rx="8" fill="#FAF8F2" stroke="#C09547" stroke-width="2"/>
+  <circle cx="391" cy="542" r="32" fill="#3C6B4E"/>
+  <circle cx="372" cy="560" r="22" fill="#4C8260"/>
+  <circle cx="412" cy="558" r="22" fill="#2D573D"/>
+
+  <!-- Right Lounge Chairs & Plant -->
+  <rect x="1255" y="565" width="250" height="90" rx="16" fill="#243B59"/>
+  <rect x="1265" y="520" width="230" height="58" rx="12" fill="#1B2F4D"/>
+  <rect x="1295" y="685" width="165" height="30" rx="6" fill="#3D2719"/>
+  <!-- Plant right -->
+  <rect x="1183" y="585" width="52" height="65" rx="8" fill="#FAF8F2" stroke="#C09547" stroke-width="2"/>
+  <circle cx="1209" cy="542" r="32" fill="#3C6B4E"/>
+  <circle cx="1190" cy="560" r="22" fill="#4C8260"/>
+  <circle cx="1230" cy="558" r="22" fill="#2D573D"/>
+</svg>

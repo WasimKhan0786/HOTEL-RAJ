@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bgAmen" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F4EF"/>
+      <stop offset="100%" stop-color="#E2DDD2"/>
+    </linearGradient>
+    <linearGradient id="skyView" x1="1150" y1="110" x2="1150" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8CFE5"/>
+      <stop offset="65%" stop-color="#DCE8F2"/>
+      <stop offset="100%" stop-color="#DDE6D8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgAmen)"/>
+  <rect y="660" width="1600" height="240" fill="#B89F81"/>
+
+  <!-- Courtyard & Parking Window View (Right half) -->
+  <rect x="860" y="95" width="640" height="510" rx="8" fill="#FFFFFF" stroke="#1B2F4D" stroke-width="8"/>
+  <rect x="875" y="110" width="610" height="480" fill="url(#skyView)"/>
+  <!-- Courtyard trees & clean parking bays -->
+  <rect x="875" y="470" width="610" height="120" fill="#6F7A84"/>
+  <g stroke="#FAF8F2" stroke-width="4" stroke-opacity="0.8">
+    <line x1="980" y1="490" x2="940" y2="590"/>
+    <line x1="1140" y1="490" x2="1120" y2="590"/>
+    <line x1="1300" y1="490" x2="1300" y2="590"/>
+    <line x1="1450" y1="490" x2="1475" y2="590"/>
+  </g>
+  <circle cx="965" cy="410" r="55" fill="#467557"/>
+  <circle cx="1410" cy="420" r="48" fill="#3D694D"/>
+  <!-- Window mullions -->
+  <line x1="1180" y1="110" x2="1180" y2="590" stroke="#1B2F4D" stroke-width="6"/>
+
+  <!-- Left Walnut Desk & Wi-Fi Workstation -->
+  <rect x="130" y="475" width="640" height="26" rx="6" fill="#4A3222"/>
+  <rect x="160" y="501" width="24" height="175" fill="#362417"/>
+  <rect x="715" y="501" width="24" height="175" fill="#362417"/>
+
+  <!-- Sleek Laptop on desk -->
+  <rect x="260" y="463" width="195" height="12" rx="3" fill="#C4CCD6"/>
+  <rect x="275" y="345" width="165" height="118" rx="6" fill="#132238" stroke="#9BB0CB" stroke-width="3"/>
+  <rect x="287" y="357" width="141" height="94" rx="2" fill="#2A4A73"/>
+  <!-- Wi-Fi emblem on screen -->
+  <path d="M335 415 Q358 392 381 415" stroke="#E5C88B" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M345 426 Q358 413 371 426" stroke="#E5C88B" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="358" cy="436" r="4" fill="#E5C88B"/>
+
+  <!-- Brass Kettle & Beverage Service Tray -->
+  <rect x="520" y="458" width="180" height="17" rx="4" fill="#132238"/>
+  <rect x="545" y="405" width="54" height="53" rx="8" fill="#C09547"/>
+  <rect x="625" y="425" width="38" height="33" rx="6" fill="#FFFFFF"/>
+
+  <!-- Desk chair -->
+  <rect x="290" y="510" width="140" height="105" rx="16" fill="#1B2F4D"/>
+  <rect x="348" y="615" width="24" height="65" fill="#334155"/>
+  <rect x="295" y="675" width="130" height="14" rx="7" fill="#334155"/>
+
+  <!-- Wall AC & Soft Lighting -->
+  <rect x="190" y="135" width="260" height="58" rx="12" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="2"/>
+  <line x1="215" y1="176" x2="425" y2="176" stroke="#9BB0CB" stroke-width="3"/>
+  <circle cx="420" cy="154" r="3" fill="#4BA36E"/>
+
+  <!-- Lounge Armchair right-foreground -->
+  <rect x="1030" y="575" width="210" height="115" rx="22" fill="#1B2F4D"/>
+  <rect x="1055" y="520" width="160" height="70" rx="14" fill="#243B59"/>
+  <circle cx="1310" cy="655" r="52" fill="#4A3222"/>
+  <rect x="1302" y="655" width="16" height="65" fill="#362417"/>
+</svg>

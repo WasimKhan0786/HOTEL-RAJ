@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#F2EFE8"/>
+  <rect y="585" width="1200" height="215" fill="#B59B7B"/>
+  <!-- Wood & Navy Accent Wall -->
+  <rect x="120" y="160" width="600" height="425" fill="#1B2F4D"/>
+  <rect x="138" y="178" width="564" height="389" stroke="#C09547" stroke-width="2" fill="none"/>
+  <!-- Executive King Bed -->
+  <rect x="200" y="340" width="440" height="155" rx="10" fill="#3D2719"/>
+  <rect x="225" y="390" width="180" height="68" rx="16" fill="#FFFFFF"/>
+  <rect x="435" y="390" width="180" height="68" rx="16" fill="#FFFFFF"/>
+  <rect x="185" y="450" width="470" height="148" rx="12" fill="#FFFFFF"/>
+  <rect x="185" y="520" width="470" height="50" fill="#132238"/>
+  <rect x="185" y="520" width="470" height="6" fill="#D4B06A"/>
+  <!-- Executive Sofa Lounge on Right -->
+  <rect x="770" y="435" width="330" height="150" rx="16" fill="#243B59"/>
+  <rect x="790" y="410" width="290" height="70" rx="12" fill="#1B2F4D"/>
+  <rect x="850" y="595" width="170" height="24" rx="6" fill="#C09547"/>
+  <!-- Floor lamp -->
+  <rect x="1095" y="295" width="8" height="295" fill="#C09547"/>
+  <path d="M1065 295 H1133 L1120 240 H1078 Z" fill="#FFF3D1"/>
+</svg>
