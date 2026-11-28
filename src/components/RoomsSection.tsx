@@ -54,10 +54,10 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ rooms, settings, onB
                 <img
                   src={room.imageUrl}
                   alt={`${room.name} interior at Hotel Raj Mughalsarai`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent pointer-events-none" />
                 <button
                   type="button"
                   onClick={(e) => {
@@ -65,7 +65,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ rooms, settings, onB
                     setSelectedRoom(room);
                   }}
                   aria-label={`View details for ${room.name}`}
-                  className="absolute top-4 right-4 w-9 h-9 rounded-lg bg-white/95 text-navy-900 flex items-center justify-center shadow-soft hover:bg-brass-300 transition-colors"
+                  className="absolute top-4 right-4 w-9 h-9 rounded-lg bg-white/95 text-navy-900 flex items-center justify-center shadow-soft hover:bg-brass-300 transition-colors z-10 cursor-pointer pointer-events-auto touch-manipulation"
                 >
                   <Eye className="w-4 h-4" />
                 </button>
@@ -125,14 +125,14 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ rooms, settings, onB
                   <button
                     type="button"
                     onClick={() => setSelectedRoom(room)}
-                    className="px-4 py-2.5 rounded-lg border border-navy-200 text-xs sm:text-sm font-semibold text-navy-800 hover:bg-stone-100 transition-colors"
+                    className="px-4 py-2.5 rounded-lg border border-navy-200 text-xs sm:text-sm font-semibold text-navy-800 hover:bg-stone-100 transition-colors cursor-pointer touch-manipulation pointer-events-auto"
                   >
                     Room Details
                   </button>
                   <button
                     type="button"
                     onClick={() => onBookRoom(room)}
-                    className="px-6 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-soft transition-colors"
+                    className="px-6 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-soft transition-colors cursor-pointer touch-manipulation pointer-events-auto active:scale-95"
                   >
                     Reserve This Room
                   </button>

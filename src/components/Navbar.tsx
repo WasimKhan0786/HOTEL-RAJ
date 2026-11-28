@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, activeSection, onBookC
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className={`lg:hidden p-2.5 rounded-xl border transition-colors ${
+          className={`lg:hidden p-2.5 rounded-xl border transition-colors cursor-pointer touch-manipulation pointer-events-auto active:scale-95 ${
             scrolled
               ? 'border-navy-200 text-navy-900 bg-white'
               : 'border-white/30 text-white bg-navy-950/50 backdrop-blur-sm'
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, activeSection, onBookC
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden bg-white border-b border-navy-100 shadow-elevated"
+            className="lg:hidden overflow-hidden bg-white border-b border-navy-100 shadow-elevated pointer-events-auto"
           >
             <div className="px-4 py-5 space-y-2 max-w-7xl mx-auto">
               <div className="grid grid-cols-2 gap-2">
@@ -173,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, activeSection, onBookC
                       e.preventDefault();
                       handleNavClick(tab.id);
                     }}
-                    className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer touch-manipulation pointer-events-auto ${
                       activeSection === tab.id
                         ? 'bg-navy-900 text-white'
                         : 'bg-stone-100 text-navy-800 hover:bg-stone-200'
@@ -186,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, activeSection, onBookC
                   <Link
                     to="/admin"
                     onClick={() => setMobileOpen(false)}
-                    className="px-4 py-3 rounded-xl text-sm font-medium bg-stone-100 text-navy-800 inline-flex items-center gap-2"
+                    className="px-4 py-3 rounded-xl text-sm font-medium bg-stone-100 text-navy-800 inline-flex items-center gap-2 cursor-pointer touch-manipulation pointer-events-auto"
                   >
                     <Lock className="w-4 h-4 text-brass-600" />
                     Admin Panel
@@ -200,14 +200,14 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, activeSection, onBookC
                     setMobileOpen(false);
                     onBookClick();
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-white font-semibold text-sm"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-white font-semibold text-sm cursor-pointer touch-manipulation pointer-events-auto active:scale-95"
                 >
                   <CalendarCheck className="w-4 h-4 text-brass-300" />
                   Book a Room
                 </button>
                 <a
                   href={`tel:${settings.phone}`}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-navy-200 bg-stone-50 text-navy-900 font-semibold text-sm"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-navy-200 bg-stone-50 text-navy-900 font-semibold text-sm cursor-pointer touch-manipulation pointer-events-auto active:scale-95"
                 >
                   <Phone className="w-4 h-4 text-brass-600" />
                   Call {settings.phone}

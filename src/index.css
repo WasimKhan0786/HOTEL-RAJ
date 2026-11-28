@@ -18,6 +18,11 @@
   h1, h2, h3, .font-editorial {
     font-family: 'Playfair Display', Georgia, serif;
   }
+
+  button, a, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 ::-webkit-scrollbar {

@@ -40,10 +40,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [guestMenuOpen, setGuestMenuOpen] = useState(false);
   const guestPopoverRef = useRef<HTMLDivElement | null>(null);
 
-  // Touch swipe support for mobile
-  const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
-
   const todayISO = new Date().toISOString().slice(0, 10);
 
   // Automatic carousel progression — changes image every 5 seconds (5000ms)
@@ -54,28 +50,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }, 5000);
     return () => clearInterval(timer);
   }, [slides.length, currentSlide]);
-
-  const onTouchStart = (e: React.TouchEvent) => {
-    touchEndX.current = null;
-    touchStartX.current = e.targetTouches[0].clientX;
-  };
-
-  const onTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
-    const distance = touchStartX.current - touchEndX.current;
-    const minSwipeDistance = 40;
-    if (distance > minSwipeDistance) {
-      // Swiped Left -> Next image
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    } else if (distance < -minSwipeDistance) {
-      // Swiped Right -> Previous image
-      setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-    }
-  };
 
   // Close guest dropdown on outside click
   useEffect(() => {
@@ -135,13 +109,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="home"
       className="relative bg-navy-950 text-white pt-20 pb-12 lg:pb-16 overflow-visible"
     >
-      {/* Automatic Image Carousel Frame (changes every 5 seconds + touch swipe on mobile) */}
-      <div
-        className="relative h-[380px] xs:h-[440px] sm:h-[560px] lg:h-[640px] w-full overflow-hidden select-none touch-pan-y"
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
-      >
+      {/* Automatic Image Carousel Frame (changes every 5 seconds) */}
+      <div className="relative h-[380px] xs:h-[440px] sm:h-[560px] lg:h-[640px] w-full overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlide.id}
@@ -149,19 +118,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0.2 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="absolute inset-0"
+            className="absolute inset-0 pointer-events-none"
           >
             <img
               src={activeSlide.imageUrl}
               alt={`${activeSlide.title} — ${activeSlide.category} at ${settings.hotelName}`}
               className="w-full h-full object-cover object-center pointer-events-none select-none"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-transparent to-navy-950/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-transparent to-navy-950/20 pointer-events-none" />
           </motion.div>
         </AnimatePresence>
 
-        {/* Carousel Category Tabs & Navigation */}
-        <div className="relative z-10 max-w-7xl mx-auto h-full px-3 sm:px-6 lg:px-8 flex flex-col justify-end pb-12 sm:pb-20 lg:pb-28">
+        {/* Carousel Category Tabs & Navigation (Highest Z-index to guarantee touch responsiveness) */}
+        <div className="relative z-30 max-w-7xl mx-auto h-full px-3 sm:px-6 lg:px-8 flex flex-col justify-end pb-10 sm:pb-16 lg:pb-24 pointer-events-auto">
           <div className="max-w-3xl w-full">
             {/* Clear Carousel Showcase Tabs: Rooms | Lobby | Amenities */}
             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
@@ -172,10 +141,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     key={slide.id}
                     type="button"
                     onClick={() => setCurrentSlide(idx)}
-                    className={`relative overflow-hidden px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[11px] sm:text-xs md:text-sm font-semibold transition-all border shrink-0 ${
+                    className={`relative overflow-hidden px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-lg text-[11px] sm:text-xs md:text-sm font-semibold transition-all border shrink-0 cursor-pointer pointer-events-auto touch-manipulation active:scale-95 ${
                       isActive
                         ? 'bg-brass-400 text-navy-950 border-brass-300 shadow-brass'
-                        : 'bg-navy-900/80 text-stone-200 border-white/20 hover:bg-navy-800 hover:border-brass-300/50'
+                        : 'bg-navy-900/85 text-stone-200 border-white/20 hover:bg-navy-800 hover:border-brass-300/50'
                     }`}
                   >
                     <span className="relative z-10 sm:hidden">
@@ -198,24 +167,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               })}
 
               {slides.length > 1 && (
-                <div className="flex items-center gap-1 ml-auto sm:ml-1 shrink-0">
+                <div className="flex items-center gap-1.5 ml-auto sm:ml-1 shrink-0">
                   <button
                     type="button"
                     onClick={() =>
                       setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
                     }
                     aria-label="Previous hero slide"
-                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-navy-900/80 hover:bg-navy-800 border border-white/20 flex items-center justify-center text-white transition-colors"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy-900/85 hover:bg-navy-800 border border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer pointer-events-auto touch-manipulation active:scale-95"
                   >
-                    <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
                     aria-label="Next hero slide"
-                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-navy-900/80 hover:bg-navy-800 border border-white/20 flex items-center justify-center text-white transition-colors"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy-900/85 hover:bg-navy-800 border border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer pointer-events-auto touch-manipulation active:scale-95"
                   >
-                    <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               )}
@@ -233,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     type="button"
                     onClick={() => setCurrentSlide(idx)}
                     aria-label={`View slide ${idx + 1}: ${s.category}`}
-                    className={`relative h-1.5 sm:h-2 rounded-full overflow-hidden transition-all ${
+                    className={`relative h-2 rounded-full overflow-hidden transition-all cursor-pointer pointer-events-auto touch-manipulation ${
                       isActive ? 'w-8 sm:w-12 bg-white/25' : 'w-2.5 sm:w-3 bg-white/35 hover:bg-white/60'
                     }`}
                   >
@@ -255,7 +224,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Prominent Booking Widget Bar */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-14 lg:-mt-20">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 sm:-mt-10 lg:-mt-16">
         <form
           onSubmit={handleSubmitWidget}
           aria-label="Hotel room booking search widget"

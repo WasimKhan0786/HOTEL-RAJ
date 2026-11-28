@@ -84,15 +84,15 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items }) => {
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.35, delay: idx * 0.04 }}
               onClick={() => setLightboxIdx(idx)}
-              className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-navy-900 text-left border border-navy-100 shadow-soft"
+              className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-navy-900 text-left border border-navy-100 shadow-soft cursor-pointer touch-manipulation pointer-events-auto"
             >
               <img
                 src={item.imageUrl}
                 alt={`${item.title} — ${item.category} at Hotel Raj`}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent pointer-events-none" />
               <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-lg bg-white/95 text-navy-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <Expand className="w-4 h-4" />
               </span>
